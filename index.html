@@ -4,242 +4,272 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Avancement de thèse — Omar Arhoune</title>
-<meta name="description" content="Machine learning causal et décisions financières des entreprises cotées à la Bourse de Casablanca — avancement de la thèse d'Omar Arhoune, ENCG Fès / USMBA.">
+<meta name="description" content="Machine learning causal et décisions financières des entreprises cotées à la Bourse de Casablanca — état d'avancement de la thèse d'Omar Arhoune, ENCG Fès / USMBA.">
 <style>
-:root{--navy:#0e2233;--navy2:#1a5276;--gold:#c9a227;--bg:#f6f3ec;--card:#fff;--ink:#1c2733;--muted:#5b6b7a;--line:#e3ddd0;--green:#1e7a46}
+:root{--navy:#16324a;--accent:#1a5276;--gold:#a8841a;--bg:#f8f7f4;--card:#fff;--ink:#1e2a35;--muted:#5b6b7a;--line:#e2ded2}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--ink);line-height:1.65}
-header{background:radial-gradient(1000px 500px at 50% -10%,#2a6ea3 0%,var(--navy) 62%);color:#fff;padding:58px 24px 46px;text-align:center}
-.badges{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
-.badge{font-family:Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:7px 16px;color:#eaf2f9}
-.badge b{color:var(--gold)}
-.kicker{font-family:Helvetica,Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase;font-size:12px;color:var(--gold)}
-h1{font-size:clamp(27px,4.6vw,45px);font-weight:normal;line-height:1.25;max-width:920px;margin:16px auto 12px}
-.sub{font-style:italic;color:#d7e3ee;max-width:780px;margin:0 auto}
-.meta{font-family:Helvetica,Arial,sans-serif;font-size:14px;color:#cfe0ee;margin-top:24px}.meta b{color:#fff}
-main{max-width:1100px;margin:0 auto;padding:40px 22px 70px}
-h2{font-size:26px;font-weight:normal;color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:8px;margin:54px 0 20px}
-.latest{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;border-radius:14px;padding:34px 38px;box-shadow:0 18px 40px rgba(14,34,51,.25);position:relative;overflow:hidden}
-.latest::after{content:"";position:absolute;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;background:rgba(201,162,39,.18)}
-.latest .tag{font-family:Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
-.latest h3{font-size:clamp(22px,3.4vw,32px);font-weight:normal;margin:10px 0 10px;max-width:760px}
-.latest p{color:#dbe7f1;max-width:780px}
-.latest .date{font-family:Helvetica,Arial,sans-serif;font-size:13px;color:#bcd2e4;margin-top:16px}
-.latest ul{margin:14px 0 0 20px;color:#e8f0f7}
-.scrollhint{text-align:center;font-family:Helvetica,Arial,sans-serif;color:var(--muted);font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:26px 0 0}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin:26px 0 4px}
-.stat{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--navy2);border-radius:10px;padding:22px 16px;text-align:center}
-.stat .n{font-size:40px;color:var(--navy);line-height:1}
-.stat .l{font-family:Helvetica,Arial,sans-serif;font-size:12.5px;color:var(--muted);margin-top:8px;text-transform:uppercase;letter-spacing:.05em}
-.bar-row{display:grid;grid-template-columns:210px 1fr 52px;gap:14px;align-items:center;margin:10px 0;font-family:Helvetica,Arial,sans-serif;font-size:14px}
-.bar-track{background:#e9e2d2;border-radius:999px;height:16px;overflow:hidden}
-.bar-fill{height:100%;background:linear-gradient(90deg,var(--navy2),var(--gold));border-radius:999px}
-.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 0}
-.tab{font-family:Helvetica,Arial,sans-serif;font-size:15px;cursor:pointer;border:2px solid var(--navy2);background:#fff;color:var(--navy);border-radius:999px;padding:11px 22px;transition:all .18s}
-.tab:hover{background:#e8f0f7}
-.tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
-.tab .st{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-left:8px}
-.panel{display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px 34px;margin-top:18px;box-shadow:0 10px 28px rgba(14,34,51,.08)}
-.panel.open{display:block;animation:fade .3s ease}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.panel h3{font-size:24px;font-weight:normal;color:var(--navy);margin-bottom:8px}
-.panel p{color:#37434f;max-width:900px}
-.panel ul{margin:12px 0 0 20px;color:#37434f}
-table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:18px}
-th{font-family:Helvetica,Arial,sans-serif;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;background:var(--navy);color:#fff;text-align:left;padding:11px 13px}
-td{padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:16.5px}
+header{background:var(--navy);color:#fff;padding:52px 24px 42px;text-align:center}
+.inst{font-family:Helvetica,Arial,sans-serif;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#c8d8e6}
+h1{font-size:clamp(25px,4.2vw,40px);font-weight:normal;line-height:1.3;max-width:900px;margin:16px auto 14px}
+.meta{font-family:Helvetica,Arial,sans-serif;font-size:14.5px;color:#d3e0ec;line-height:1.8}
+.meta b{color:#fff}
+.updated{display:inline-block;margin-top:18px;font-family:Helvetica,Arial,sans-serif;font-size:13px;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 16px;color:#eaf2f9}
+main{max-width:1040px;margin:0 auto;padding:38px 22px 66px}
+h2{font-size:25px;font-weight:normal;color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:8px;margin:50px 0 20px}
+.latest{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:10px;padding:28px 32px;box-shadow:0 10px 26px rgba(22,50,74,.08)}
+.latest .tag{font-family:Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.latest h3{font-size:clamp(20px,3vw,27px);font-weight:normal;color:var(--navy);margin:8px 0 10px}
+.latest p{color:#37434f}
+.latest ul{margin:12px 0 0 20px;color:#37434f}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:15px}
+th{font-family:Helvetica,Arial,sans-serif;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;background:var(--navy);color:#fff;text-align:left;padding:12px 14px}
+td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
 tr:nth-child(even) td{background:#faf8f2}
-.blocs{display:grid;grid-template-columns:repeat(auto-fit,minmax(295px,1fr));gap:16px;margin-top:18px}
-.bloc{border:1px solid var(--line);border-radius:10px;padding:18px 20px;background:#fdfcf9}
-.bloc .num{font-family:Helvetica,Arial,sans-serif;font-size:11.5px;letter-spacing:.2em;color:#a8841a;text-transform:uppercase}
-.bloc h4{font-size:18px;font-weight:normal;color:var(--navy);margin:5px 0 7px}
+.st{font-family:Helvetica,Arial,sans-serif;font-size:12px;font-weight:bold;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.st.done{color:#1e7a46}.st.now{color:#8a6408}.st.next{color:var(--muted)}
+.tabs{display:flex;flex-wrap:wrap;gap:10px}
+.tab{font-family:Helvetica,Arial,sans-serif;font-size:15px;cursor:pointer;border:2px solid var(--accent);background:#fff;color:var(--navy);border-radius:999px;padding:11px 22px}
+.tab:hover{background:#e9f0f6}
+.tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tab .st{margin-left:8px;font-size:11px}
+.tab.active .st{color:#f0d98c}
+.panel{display:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 34px;margin-top:18px}
+.panel.open{display:block}
+.panel h3{font-size:23px;font-weight:normal;color:var(--navy);margin-bottom:14px}
+.panel h4{font-family:Helvetica,Arial,sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:22px 0 6px}
+.panel h4:first-of-type{margin-top:0}
+.panel p,.panel li{color:#37434f}
+.panel ul{margin-left:20px}
+.blocs{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;margin-top:14px}
+.bloc{background:#fff;border:1px solid var(--line);border-left:6px solid #999;border-radius:8px;padding:16px 18px}
+.bloc .num{font-family:Helvetica,Arial,sans-serif;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.bloc h5{font-size:17.5px;font-weight:normal;color:var(--navy);margin:4px 0 6px}
 .bloc p{font-size:14.5px}
-.bloc .refs{font-style:italic;font-size:13.5px;color:var(--muted);margin-top:9px}
-.versions{border-left:3px solid var(--navy2);margin-left:8px;padding-left:30px}
-.ver{position:relative;padding:0 0 30px}
-.ver::before{content:"";position:absolute;left:-40px;top:5px;width:16px;height:16px;border-radius:50%;background:#fff;border:4px solid var(--navy2)}
-.ver.first::before{background:var(--gold);border-color:var(--gold)}
-.ver .when{font-family:Helvetica,Arial,sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--navy2)}
-.ver h3{font-size:20px;font-weight:normal;color:var(--navy);margin:2px 0 5px}
-.ver p{color:#37434f;max-width:860px;font-size:15.5px}
-.pill{display:inline-block;font-family:Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:3px 11px;margin-left:10px;vertical-align:middle}
-.pill.done{background:#e2f2e7;color:var(--green)}
-.pill.now{background:#fdf0d2;color:#8a6408}
-.pill.next{background:#eceff2;color:var(--muted)}
-.quote{background:var(--navy);color:#eef3f8;border-radius:14px;padding:34px 38px}
-.quote p{font-size:20px;font-style:italic;line-height:1.55}
-.quote .src{font-family:Helvetica,Arial,sans-serif;font-size:12.5px;color:var(--gold);margin-top:14px;letter-spacing:.08em;text-transform:uppercase}
-footer{background:var(--navy);color:#cfe0ee;text-align:center;padding:38px 22px;font-family:Helvetica,Arial,sans-serif;font-size:14px}
-footer b{color:#fff}
+.bloc .refs{font-style:italic;font-size:13.5px;color:var(--muted);margin-top:8px}
+.b1{border-left-color:#e67e22}.b2{border-left-color:#2471a3}.b3{border-left-color:#7d3c98}.b4{border-left-color:#616a6b}.b5{border-left-color:#1e8449}.b6{border-left-color:#b03a2e}.b7{border-left-color:#b7950b}
+.diagram{background:#fdfcf9;border:1px solid var(--line);border-radius:10px;padding:18px;margin-top:16px}
 svg{max-width:100%;height:auto}
-.diagram{background:#fdfcf9;border:1px solid var(--line);border-radius:10px;padding:20px;margin-top:18px}
-@media(max-width:680px){.bar-row{grid-template-columns:130px 1fr 44px}.panel{padding:24px 20px}.latest{padding:26px 22px}th,td{padding:8px 9px}}
+details{margin-top:18px;border:1px solid var(--line);border-radius:10px;padding:16px 20px;background:#fdfcf9}
+summary{cursor:pointer;font-family:Helvetica,Arial,sans-serif;font-size:15px;color:var(--navy);font-weight:bold}
+.quote{background:var(--navy);color:#eef3f8;border-radius:12px;padding:32px 36px}
+.quote p{font-size:19.5px;font-style:italic;line-height:1.55}
+.quote .src{font-family:Helvetica,Arial,sans-serif;font-size:12.5px;color:#f0d98c;margin-top:14px;letter-spacing:.06em;text-transform:uppercase}
+.questions li{margin-bottom:8px}
+.versions{border-left:3px solid var(--accent);margin-left:8px;padding-left:30px}
+.ver{position:relative;padding:0 0 28px}
+.ver::before{content:"";position:absolute;left:-40px;top:5px;width:15px;height:15px;border-radius:50%;background:#fff;border:4px solid var(--accent)}
+.ver.first::before{background:var(--gold);border-color:var(--gold)}
+.ver .when{font-family:Helvetica,Arial,sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.ver h3{font-size:19.5px;font-weight:normal;color:var(--navy);margin:2px 0 4px}
+.ver p{color:#37434f;font-size:15.5px;max-width:840px}
+footer{background:var(--navy);color:#cfe0ee;text-align:center;padding:36px 22px;font-family:Helvetica,Arial,sans-serif;font-size:14px;line-height:1.8}
+footer b{color:#fff}
+@media(max-width:680px){.panel{padding:24px 20px}.latest{padding:24px 20px}th,td{padding:9px 10px}table{font-size:14px}}
 </style>
 </head>
 <body>
+
+<!-- Section 0 — En-tête sobre -->
 <header>
-  <div class="badges"><span class="badge"><b>ENCG</b> Fès</span><span class="badge">Université <b>Sidi Mohamed Ben Abdellah</b></span><span class="badge">Bourse de <b>Casablanca</b></span></div>
-  <div class="kicker">Thèse de doctorat · État d'avancement</div>
+  <div class="inst">ENCG Fès — Université Sidi Mohamed Ben Abdellah</div>
   <h1>Machine learning causal et décisions financières des entreprises cotées à la Bourse de Casablanca</h1>
-  <p class="sub">Identifier et mesurer les effets réels des décisions financières — à commencer par les annonces de dividende — sur la valeur et la liquidité, dans un marché émergent peu liquide.</p>
-  <div class="meta"><b>Omar Arhoune</b> · Doctorant en première année · Direction : <b>Pr Abdelhamid El Bouhadi</b></div>
+  <div class="meta"><b>Omar Arhoune</b> · Doctorant en première année<br>Direction de thèse : <b>Pr Abdelhamid El Bouhadi</b></div>
+  <div class="updated">Dernière mise à jour : 14 décembre 2026</div>
 </header>
 <main>
 
-<!-- DERNIÈRE VERSION EN PREMIER -->
+<!-- Section 1 — Dernière mise à jour -->
 <section class="latest">
-  <div class="tag">★ Dernière mise à jour — version actuelle</div>
-  <h3>Revue de littérature finalisée et transmise : 13 articles analysés, 7 blocs, 64 références</h3>
-  <p>Le document complet de revue de littérature est prêt en version académique : page de présentation, analyse détaillée des treize articles lus en texte intégral, schéma d'articulation, synthèse, glossaire et balayage documentaire de 64 références. Le chapitre de revue de littérature est commencé, bloc par bloc.</p>
-  <ul>
-    <li>13 articles lus en texte intégral — aucun article connu par son seul résumé n'est analysé en détail</li>
-    <li>Positionnement établi : aucune étude recensée n'estime l'effet causal des annonces de dividende par machine learning causal</li>
-    <li>Base de données : 27 entreprises complètes 2016–2025, 367 lignes vérifiées sur les rapports officiels</li>
-  </ul>
-  <div class="date">14 décembre 2026 · Faites défiler pour l'historique complet, étape par étape ↓</div>
+  <div class="tag">Dernière mise à jour — 14 décembre 2026</div>
+  <h3>Revue de littérature : treize articles analysés, document transmis</h3>
+  <p><b>Ce qui a été fait.</b> Treize articles lus en texte intégral et analysés, organisés en sept blocs ; balayage documentaire de 64 références ; chapitre de revue commencé (section 1 rédigée). Base de données : 27 entreprises complètes 2016–2025, 367 lignes vérifiées sur les rapports officiels.</p>
+  <p style="margin-top:10px"><b>Le livrable.</b> Document de revue de littérature en version académique, transmis au directeur de thèse.</p>
+  <p style="margin-top:10px"><b>Prochaine action.</b> Rédaction de la section 2 du chapitre et poursuite de l'extension de la base, entreprise par entreprise.</p>
 </section>
-<div class="scrollhint">↓ Historique des versions et détail de chaque étape ↓</div>
 
-<div class="stats">
-  <div class="stat"><div class="n">13</div><div class="l">Articles lus en texte intégral</div></div>
-  <div class="stat"><div class="n">7</div><div class="l">Blocs de littérature</div></div>
-  <div class="stat"><div class="n">64</div><div class="l">Références au balayage</div></div>
-  <div class="stat"><div class="n">27</div><div class="l">Entreprises · 10 ans complets</div></div>
-  <div class="stat"><div class="n">367</div><div class="l">Lignes vérifiées sur source</div></div>
-</div>
+<!-- Section 2 — Tableau de bord des étapes -->
+<h2>Tableau de bord des étapes</h2>
+<table>
+  <tr><th>Étape</th><th>Statut</th><th>Preuve</th><th>Prochaine action</th></tr>
+  <tr><td><b>Revue de littérature</b></td><td><span class="st done">Terminé</span><br><small>(lecture et analyse)</small></td><td>13 articles en texte intégral, 7 blocs, 64 références recensées</td><td>Intégrer les deux textes non obtenus si l'accès devient possible</td></tr>
+  <tr><td><b>Base de données</b></td><td><span class="st now">En cours</span></td><td>27 entreprises complètes 2016–2025, 367 lignes vérifiées sur source</td><td>Poursuivre l'extension, entreprise par entreprise</td></tr>
+  <tr><td><b>Chapitre de revue</b></td><td><span class="st now">En cours</span></td><td>Section 1 rédigée (Farooq, Saoud et Agnaou, 2012) ; sections 2 à 7 à venir</td><td>Rédiger la section 2</td></tr>
+  <tr><td><b>Cadre méthodologique</b></td><td><span class="st now">En cours</span></td><td>Double ML et cadres d'hétérogénéité documentés dans la littérature</td><td>Formaliser le protocole d'estimation</td></tr>
+  <tr><td><b>Estimations</b></td><td><span class="st next">À venir</span></td><td>Aucun résultat ; programme en trois essais</td><td>Démarrer après validation du protocole</td></tr>
+</table>
 
-<h2>Avancement par étape — cliquez pour le détail</h2>
+<!-- Section 3 — Détail par étape -->
+<h2>Détail par étape</h2>
 <div class="tabs" role="tablist">
-  <button class="tab active" data-panel="p-litterature">📚 Revue de littérature<span class="st">Fait</span></button>
-  <button class="tab" data-panel="p-base">🗄 Base de données<span class="st">En cours</span></button>
-  <button class="tab" data-panel="p-chapitre">✍️ Chapitre de revue<span class="st">En cours</span></button>
-  <button class="tab" data-panel="p-methode">🧮 Méthode causale<span class="st">Cadre prêt</span></button>
-  <button class="tab" data-panel="p-estimations">📈 Estimations<span class="st">À venir</span></button>
+  <button class="tab active" data-panel="p-litterature">Revue de littérature<span class="st">Terminé</span></button>
+  <button class="tab" data-panel="p-base">Base de données<span class="st">En cours</span></button>
+  <button class="tab" data-panel="p-chapitre">Chapitre de revue<span class="st">En cours</span></button>
+  <button class="tab" data-panel="p-methode">Cadre méthodologique<span class="st">En cours</span></button>
+  <button class="tab" data-panel="p-estimations">Estimations<span class="st">À venir</span></button>
 </div>
 
 <section class="panel open" id="p-litterature">
-  <h3>Revue de littérature — sept blocs, treize articles</h3>
-  <p>Lecture en texte intégral, ordonnée selon la logique de la thèse : de la question à Casablanca jusqu'à l'hétérogénéité des effets. Le balayage documentaire complet recense 64 références en six thèmes.</p>
+  <h3>Revue de littérature</h3>
+  <h4>Objectif</h4>
+  <p>Établir, avant toute estimation, ce que la littérature sait des annonces de dividende, des contraintes d'un marché peu liquide et des méthodes d'inférence causale par apprentissage automatique.</p>
+  <h4>Fait</h4>
+  <p>Balayage documentaire de 64 références en six thèmes ; treize articles lus en texte intégral et analysés, ordonnés en sept blocs selon la logique de la thèse.</p>
   <div class="blocs">
-    <div class="bloc"><div class="num">Bloc 1</div><h4>La question à Casablanca</h4><p>Le signal du dividende existe en croissance stable, disparaît en forte croissance.</p><p class="refs">Farooq, Saoud &amp; Agnaou (2012)</p></div>
-    <div class="bloc"><div class="num">Bloc 2</div><h4>L'effet d'annonce, méthode classique</h4><p>Le marché réagit, mais les résultats futurs ne confirment pas le signal.</p><p class="refs">Aharony &amp; Swary (1980) · Taleb (2018) · Benartzi et al. (1997)</p></div>
-    <div class="bloc"><div class="num">Bloc 3</div><h4>L'annonce simultanée</h4><p>Dividende et résultats le même jour : le problème exact de Casablanca.</p><p class="refs">Manigart &amp; De Waele (1999)</p></div>
-    <div class="bloc"><div class="num">Bloc 4</div><h4>La validité sur un petit marché</h4><p>Seuils d'événements, tests non paramétriques, rendements entre transactions.</p><p class="refs">MacKinlay (1997) · Bartholdy et al. (2007)</p></div>
-    <div class="bloc"><div class="num">Bloc 5</div><h4>Les déterminants à Casablanca</h4><p>Les caractéristiques qui expliquent le dividende deviendront les contrôles de l'estimation.</p><p class="refs">Louziri &amp; Oubal (2022) · Khta &amp; Louati (2026)</p></div>
-    <div class="bloc"><div class="num">Bloc 6</div><h4>La méthode : l'effet causal</h4><p>Double Machine Learning : score orthogonal, cross-fitting, inférence valide sur θ.</p><p class="refs">Chernozhukov et al. (2018)</p></div>
-    <div class="bloc"><div class="num">Bloc 7</div><h4>La méthode : l'hétérogénéité</h4><p>Pour qui l'effet est-il plus fort ? Trois cadres complémentaires.</p><p class="refs">Generic ML (2025) · Semenova &amp; Chernozhukov (2021) · Wager &amp; Athey (2018)</p></div>
+    <div class="bloc b1"><div class="num">Bloc 1</div><h5>La question à Casablanca</h5><p>Le signal du dividende existe en croissance stable, disparaît en forte croissance.</p><p class="refs">Farooq, Saoud &amp; Agnaou (2012)</p></div>
+    <div class="bloc b2"><div class="num">Bloc 2</div><h5>L'effet d'annonce, méthode classique</h5><p>Le marché réagit, mais les résultats futurs ne confirment pas le signal.</p><p class="refs">Aharony &amp; Swary (1980) · Taleb (2018) · Benartzi et al. (1997)</p></div>
+    <div class="bloc b3"><div class="num">Bloc 3</div><h5>L'annonce simultanée</h5><p>Dividende et résultats le même jour : le problème exact de Casablanca.</p><p class="refs">Manigart &amp; De Waele (1999)</p></div>
+    <div class="bloc b4"><div class="num">Bloc 4</div><h5>La validité sur un petit marché</h5><p>Seuils d'événements, tests non paramétriques, rendements entre transactions.</p><p class="refs">MacKinlay (1997) · Bartholdy et al. (2007)</p></div>
+    <div class="bloc b5"><div class="num">Bloc 5</div><h5>Les déterminants à Casablanca</h5><p>Les caractéristiques qui expliquent le dividende deviendront les contrôles de l'estimation.</p><p class="refs">Louziri &amp; Oubal (2022) · Khta &amp; Louati (2026)</p></div>
+    <div class="bloc b6"><div class="num">Bloc 6</div><h5>La méthode : l'effet causal</h5><p>Double Machine Learning : score orthogonal, cross-fitting, inférence valide sur θ.</p><p class="refs">Chernozhukov et al. (2018)</p></div>
+    <div class="bloc b7"><div class="num">Bloc 7</div><h5>La méthode : l'hétérogénéité</h5><p>Pour quelles entreprises et quels contextes l'effet est-il plus fort ?</p><p class="refs">Generic ML (2025) · Semenova &amp; Chernozhukov (2021) · Wager &amp; Athey (2018)</p></div>
   </div>
   <div class="diagram">
-    <svg viewBox="0 0 1000 150" role="img" aria-label="Schéma d'articulation des sept blocs">
+    <svg viewBox="0 0 1000 130" role="img" aria-label="Schéma d'articulation des sept blocs : question, effet d'annonce, annonce simultanée, petit marché, déterminants, effet causal, hétérogénéité">
       <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1a5276"/></marker></defs>
       <g font-family="Helvetica,Arial,sans-serif" font-size="15" text-anchor="middle">
-        <g><rect x="5" y="45" width="118" height="60" rx="10" fill="#e67e22"/><text x="64" y="72" fill="#fff" font-weight="bold">Question</text><text x="64" y="92" fill="#fff">Casablanca</text></g>
-        <line x1="126" y1="75" x2="142" y2="75" stroke="#1a5276" stroke-width="2.5" marker-end="url(#arr)"/>
-        <g><rect x="146" y="45" width="118" height="60" rx="10" fill="#2471a3"/><text x="205" y="72" fill="#fff" font-weight="bold">Effet</text><text x="205" y="92" fill="#fff">d'annonce</text></g>
-        <line x1="267" y1="75" x2="283" y2="75" stroke="#1a5276" stroke-width="2.5" marker-end="url(#arr)"/>
-        <g><rect x="287" y="45" width="118" height="60" rx="10" fill="#7d3c98"/><text x="346" y="72" fill="#fff" font-weight="bold">Annonce</text><text x="346" y="92" fill="#fff">simultanée</text></g>
-        <line x1="408" y1="75" x2="424" y2="75" stroke="#1a5276" stroke-width="2.5" marker-end="url(#arr)"/>
-        <g><rect x="428" y="45" width="118" height="60" rx="10" fill="#616a6b"/><text x="487" y="72" fill="#fff" font-weight="bold">Petit</text><text x="487" y="92" fill="#fff">marché</text></g>
-        <line x1="549" y1="75" x2="565" y2="75" stroke="#1a5276" stroke-width="2.5" marker-end="url(#arr)"/>
-        <g><rect x="569" y="45" width="118" height="60" rx="10" fill="#1e8449"/><text x="628" y="72" fill="#fff" font-weight="bold">Déterminants</text><text x="628" y="92" fill="#fff">contrôles</text></g>
-        <line x1="690" y1="75" x2="706" y2="75" stroke="#1a5276" stroke-width="2.5" marker-end="url(#arr)"/>
-        <g><rect x="710" y="45" width="118" height="60" rx="10" fill="#b03a2e"/><text x="769" y="72" fill="#fff" font-weight="bold">Effet causal</text><text x="769" y="92" fill="#fff">Double ML</text></g>
-        <line x1="831" y1="75" x2="847" y2="75" stroke="#1a5276" stroke-width="2.5" marker-end="url(#arr)"/>
-        <g><rect x="851" y="45" width="140" height="60" rx="10" fill="#b7950b"/><text x="921" y="72" fill="#fff" font-weight="bold">Hétérogénéité</text><text x="921" y="92" fill="#fff">pour qui ?</text></g>
+        <g><rect x="5" y="38" width="118" height="56" rx="9" fill="#fff" stroke="#e67e22" stroke-width="3"/><text x="64" y="62" fill="#16324a" font-weight="bold">Question</text><text x="64" y="82" fill="#5b6b7a">Casablanca</text></g>
+        <line x1="126" y1="66" x2="142" y2="66" stroke="#1a5276" stroke-width="2.5" marker-end="url(#arr)"/>
+        <g><rect x="146" y="38" width="118" height="56" rx="9" fill="#fff" stroke="#2471a3" stroke-width="3"/><text x="205" y="62" fill="#16324a" font-weight="bold">Effet</text><text x="205" y="82" fill="#5b6b7a">d'annonce</text></g>
+        <line x1="267" y1="66" x2="283" y2="66" stroke="#1a5276" stroke-width="2.5" marker-end="url(#arr)"/>
+        <g><rect x="287" y="38" width="118" height="56" rx="9" fill="#fff" stroke="#7d3c98" stroke-width="3"/><text x="346" y="62" fill="#16324a" font-weight="bold">Annonce</text><text x="346" y="82" fill="#5b6b7a">simultanée</text></g>
+        <line x1="408" y1="66" x2="424" y2="66" stroke="#1a5276" stroke-width="2.5" marker-end="url(#arr)"/>
+        <g><rect x="428" y="38" width="118" height="56" rx="9" fill="#fff" stroke="#616a6b" stroke-width="3"/><text x="487" y="62" fill="#16324a" font-weight="bold">Petit</text><text x="487" y="82" fill="#5b6b7a">marché</text></g>
+        <line x1="549" y1="66" x2="565" y2="66" stroke="#1a5276" stroke-width="2.5" marker-end="url(#arr)"/>
+        <g><rect x="569" y="38" width="118" height="56" rx="9" fill="#fff" stroke="#1e8449" stroke-width="3"/><text x="628" y="62" fill="#16324a" font-weight="bold">Déterminants</text><text x="628" y="82" fill="#5b6b7a">contrôles</text></g>
+        <line x1="690" y1="66" x2="706" y2="66" stroke="#1a5276" stroke-width="2.5" marker-end="url(#arr)"/>
+        <g><rect x="710" y="38" width="118" height="56" rx="9" fill="#fff" stroke="#b03a2e" stroke-width="3"/><text x="769" y="62" fill="#16324a" font-weight="bold">Effet causal</text><text x="769" y="82" fill="#5b6b7a">Double ML</text></g>
+        <line x1="831" y1="66" x2="847" y2="66" stroke="#1a5276" stroke-width="2.5" marker-end="url(#arr)"/>
+        <g><rect x="851" y="38" width="140" height="56" rx="9" fill="#fff" stroke="#b7950b" stroke-width="3"/><text x="921" y="62" fill="#16324a" font-weight="bold">Hétérogénéité</text><text x="921" y="82" fill="#5b6b7a">pour qui ?</text></g>
       </g>
     </svg>
   </div>
-  <table>
-    <tr><th>N°</th><th>Article</th><th>Revue</th><th>Apport à la thèse</th></tr>
-    <tr><td>1</td><td>Farooq, Saoud &amp; Agnaou (2012)</td><td>Int. Research Journal of Finance and Economics</td><td>Point de départ à Casablanca ; idée des régimes de marché</td></tr>
-    <tr><td>2</td><td>Aharony &amp; Swary (1980)</td><td>Journal of Finance</td><td>Preuve historique de l'information propre du dividende</td></tr>
-    <tr><td>3</td><td>Taleb (2018)</td><td>Int. Journal of Economics and Finance</td><td>Comparateur maghrébin le plus proche (Tunis)</td></tr>
-    <tr><td>4</td><td>Benartzi, Michaely &amp; Thaler (1997)</td><td>Journal of Finance</td><td>Interprétation rivale : réaction sans confirmation future</td></tr>
-    <tr><td>5</td><td>Manigart &amp; De Waele (1999)</td><td>Brussels Economic Review</td><td>Le problème de simultanéité sur petite bourse</td></tr>
-    <tr><td>6</td><td>MacKinlay (1997)</td><td>Journal of Economic Literature</td><td>Référence méthodologique des études d'événement</td></tr>
-    <tr><td>7</td><td>Bartholdy, Olson &amp; Peare (2007)</td><td>European Journal of Finance</td><td>Conditions de validité sur marché peu liquide</td></tr>
-    <tr><td>8</td><td>Louziri &amp; Oubal (2022)</td><td>Journal of Risk and Financial Management</td><td>Déterminants à Casablanca — variables de contrôle</td></tr>
-    <tr><td>9</td><td>Khta &amp; Louati (2026)</td><td>Journal of Risk and Financial Management</td><td>Déterminants récents, fenêtre jusqu'en 2025</td></tr>
-    <tr><td>10</td><td>Chernozhukov et al. (2018)</td><td>Econometrics Journal</td><td>Double Machine Learning — méthode principale</td></tr>
-    <tr><td>11</td><td>Chernozhukov et al. (2025)</td><td>Econometrica</td><td>Generic ML — tester l'hétérogénéité</td></tr>
-    <tr><td>12</td><td>Semenova &amp; Chernozhukov (2021)</td><td>Econometrics Journal</td><td>GATEs pré-spécifiés en données d'observation</td></tr>
-    <tr><td>13</td><td>Wager &amp; Athey (2018)</td><td>J. of the American Statistical Association</td><td>Forêt causale — effet conditionnel τ(x)</td></tr>
-  </table>
+  <details>
+    <summary>Tableau des treize articles analysés</summary>
+    <table>
+      <tr><th>N°</th><th>Article</th><th>Revue</th><th>Apport à la thèse</th></tr>
+      <tr><td>1</td><td>Farooq, Saoud &amp; Agnaou (2012)</td><td>Int. Research Journal of Finance and Economics</td><td>Point de départ à Casablanca ; régimes de marché</td></tr>
+      <tr><td>2</td><td>Aharony &amp; Swary (1980)</td><td>Journal of Finance</td><td>Information propre du dividende</td></tr>
+      <tr><td>3</td><td>Taleb (2018)</td><td>Int. Journal of Economics and Finance</td><td>Comparateur maghrébin (Tunis)</td></tr>
+      <tr><td>4</td><td>Benartzi, Michaely &amp; Thaler (1997)</td><td>Journal of Finance</td><td>Interprétation rivale : réaction sans confirmation future</td></tr>
+      <tr><td>5</td><td>Manigart &amp; De Waele (1999)</td><td>Brussels Economic Review</td><td>Annonce simultanée sur petite bourse</td></tr>
+      <tr><td>6</td><td>MacKinlay (1997)</td><td>Journal of Economic Literature</td><td>Référence des études d'événement</td></tr>
+      <tr><td>7</td><td>Bartholdy, Olson &amp; Peare (2007)</td><td>European Journal of Finance</td><td>Validité sur marché peu liquide</td></tr>
+      <tr><td>8</td><td>Louziri &amp; Oubal (2022)</td><td>Journal of Risk and Financial Management</td><td>Déterminants à Casablanca — contrôles</td></tr>
+      <tr><td>9</td><td>Khta &amp; Louati (2026)</td><td>Journal of Risk and Financial Management</td><td>Déterminants récents, jusqu'en 2025</td></tr>
+      <tr><td>10</td><td>Chernozhukov et al. (2018)</td><td>Econometrics Journal</td><td>Double Machine Learning — méthode principale</td></tr>
+      <tr><td>11</td><td>Chernozhukov et al. (2025)</td><td>Econometrica</td><td>Generic ML — tester l'hétérogénéité</td></tr>
+      <tr><td>12</td><td>Semenova &amp; Chernozhukov (2021)</td><td>Econometrics Journal</td><td>GATEs pré-spécifiés, données d'observation</td></tr>
+      <tr><td>13</td><td>Wager &amp; Athey (2018)</td><td>J. of the American Statistical Association</td><td>Forêt causale — effet conditionnel τ(x)</td></tr>
+    </table>
+  </details>
+  <h4>Livrable</h4>
+  <p>Document de revue de littérature transmis au directeur : analyses détaillées, schéma d'articulation, synthèse, glossaire, balayage documentaire.</p>
+  <h4>Limites</h4>
+  <p>Deux références importantes n'ont pas encore été lues en texte intégral et ne font l'objet d'aucune analyse détaillée : Hansen et Siggaard (2024), DOI 10.1017/S0022109023000133 ; Grullon, Michaely et Swaminathan (2002), DOI 10.1086/339889.</p>
+  <h4>Prochaine action</h4>
+  <p>Obtenir ces deux textes si l'accès institutionnel le permet ; sinon, poursuivre la rédaction du chapitre.</p>
 </section>
 
 <section class="panel" id="p-base">
-  <h3>Base de données financières — construction vérifiée</h3>
-  <p>Collecte depuis les sources officielles (rapports annuels AMMC / Bourse de Casablanca, communiqués, avis d'assemblées générales). Règle du directeur : au moins dix années de données par entreprise. Chaque chiffre est vérifié sur le document source avant intégration ; chaque dividende est confirmé par deux sources.</p>
-  <div style="margin-top:20px">
-    <div class="bar-row"><span>Entreprises complètes 2016–2025</span><div class="bar-track"><div class="bar-fill" style="width:41%"></div></div><span>27 / 66</span></div>
-    <div class="bar-row"><span>Lignes collectées et vérifiées</span><div class="bar-track"><div class="bar-fill" style="width:56%"></div></div><span>367</span></div>
-    <div class="bar-row"><span>Années par entreprise (cible)</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span>10 / 10</span></div>
-  </div>
-  <table>
-    <tr><th>Élément</th><th>État</th></tr>
-    <tr><td>Entreprises complètes 2016–2025</td><td>27 entreprises, comptes consolidés, valeurs en dirhams</td></tr>
-    <tr><td>Lignes au total</td><td>367 lignes, 18 variables (actifs, capitaux propres part du Groupe, chiffre d'affaires, dettes financières, résultat net, BPA, dividende par action, trésorerie…)</td></tr>
-    <tr><td>Définitions gelées</td><td>Consolidé uniquement ; résultat et capitaux propres part du Groupe ; dividende total proposé pour l'exercice, ordinaire et exceptionnel</td></tr>
-    <tr><td>Extension</td><td>Entreprise par entreprise, après vérification de l'existence de comptes consolidés sur dix ans</td></tr>
-  </table>
+  <h3>Base de données financières</h3>
+  <h4>Objectif</h4>
+  <p>Constituer, depuis les sources officielles, le panel financier des entreprises cotées à Casablanca, avec au moins dix années de données par entreprise.</p>
+  <h4>Fait</h4>
+  <p>27 entreprises complètes sur 2016–2025 ; 367 lignes collectées depuis les rapports annuels AMMC / Bourse de Casablanca, communiqués et avis d'assemblées générales. Chaque chiffre vérifié sur le document source avant intégration ; chaque dividende confirmé par deux sources.</p>
+  <h4>Livrable</h4>
+  <p>Base noyau de 367 lignes et 18 variables : total des actifs, capitaux propres part du Groupe, chiffre d'affaires, dettes financières, résultat net part du Groupe, bénéfice par action, dividende par action, trésorerie, ratios dérivés.</p>
+  <h4>Limites</h4>
+  <p>Définitions gelées : comptes consolidés uniquement, part du Groupe, dividende total proposé pour l'exercice. Certaines entreprises ne publient pas de comptes consolidés ; leur traitement est soumis à validation. L'extension se fait entreprise par entreprise, après vérification de l'existence de dix années de comptes consolidés.</p>
+  <h4>Prochaine action</h4>
+  <p>Poursuivre l'extension du périmètre, une entreprise à la fois, selon la même procédure de vérification.</p>
 </section>
 
 <section class="panel" id="p-chapitre">
-  <h3>Chapitre de revue de littérature — rédaction en cours</h3>
-  <p>Rédaction académique, bloc par bloc, dans l'ordre des sept blocs. La première section, consacrée à Farooq, Saoud et Agnaou (2012), est rédigée : question à Casablanca, théorie du signal et de l'agence, résultats par régime de marché, limites et transition vers la littérature des annonces.</p>
-  <div style="margin-top:20px">
-    <div class="bar-row"><span>Section 1 — Farooq (bloc 1)</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span>Fait</span></div>
-    <div class="bar-row"><span>Sections 2 à 7</span><div class="bar-track"><div class="bar-fill" style="width:6%"></div></div><span>À venir</span></div>
-  </div>
+  <h3>Chapitre de revue de littérature</h3>
+  <h4>Objectif</h4>
+  <p>Rédiger le chapitre de revue en français académique, bloc par bloc, dans l'ordre des sept blocs.</p>
+  <h4>Fait</h4>
   <ul>
-    <li>Format : environ une page par article, style académique, formules et résultats chiffrés</li>
-    <li>Le document Excel de synthèse sert de version courte pour les réunions de suivi</li>
+    <li>Section 1 (bloc 1 — Farooq, Saoud et Agnaou, 2012) : rédigée.</li>
+    <li>Sections 2 à 7 : à venir.</li>
   </ul>
+  <h4>Livrable</h4>
+  <p>Première section rédigée ; le document de synthèse transmis sert de version courte pour les réunions de suivi.</p>
+  <h4>Limites</h4>
+  <p>Le texte en cours de rédaction n'est pas publié ici. La longueur et le niveau de détail définitifs sont soumis à validation.</p>
+  <h4>Prochaine action</h4>
+  <p>Rédiger la section 2 (bloc 2 — effet d'annonce, méthode classique).</p>
 </section>
 
 <section class="panel" id="p-methode">
-  <h3>Méthode causale — le cadre</h3>
-  <p>Le modèle partiellement linéaire du Double Machine Learning sépare l'effet cherché des relations de contrôle apprises par l'algorithme :</p>
-  <div class="diagram" style="text-align:center;font-size:21px;padding:28px">
+  <h3>Cadre méthodologique</h3>
+  <h4>Objectif</h4>
+  <p>Identifier l'effet propre de l'annonce de dividende alors que les résultats sont publiés le même jour, sur un marché peu liquide.</p>
+  <h4>Fait</h4>
+  <p>Cadre documenté dans la littérature analysée : modèle partiellement linéaire du Double Machine Learning, score orthogonal de Neyman, cross-fitting ; trois cadres d'hétérogénéité complémentaires ; conditions de validité des études d'événement sur petit marché.</p>
+  <div class="diagram" style="text-align:center;font-size:20px;padding:26px">
     Y = θ · D + g(X) + U &nbsp;&nbsp;·&nbsp;&nbsp; D = m(X) + V
-    <div style="font-family:Helvetica,Arial,sans-serif;font-size:13.5px;color:#5b6b7a;margin-top:12px">Y : réaction du cours (CAR) · D : annonce de hausse du dividende · X : contrôles (résultats simultanés, taille, endettement, rentabilité…) · θ : effet causal moyen</div>
+    <div style="font-family:Helvetica,Arial,sans-serif;font-size:13.5px;color:#5b6b7a;margin-top:12px">Y : réaction du cours · D : annonce de hausse du dividende · X : contrôles, dont l'information de résultats simultanée · θ : effet causal moyen</div>
   </div>
-  <ul>
-    <li><b>Score orthogonal de Neyman</b> : les erreurs d'estimation du ML s'annulent au premier ordre</li>
-    <li><b>Cross-fitting</b> : apprendre sur une partie de l'échantillon, estimer sur l'autre</li>
-    <li><b>Hétérogénéité</b> : Generic ML, GATEs pré-spécifiés et forêt causale en cadres complémentaires</li>
-    <li><b>Validité petit marché</b> : seuils d'événements et tests non paramétriques selon Bartholdy et al. (2007)</li>
-  </ul>
+  <h4>Livrable</h4>
+  <p>Analyse méthodologique des blocs 4, 6 et 7 dans le document de revue transmis.</p>
+  <h4>Limites</h4>
+  <p>L'identification repose sur l'observation des facteurs de confusion pertinents ; la puissance statistique dépendra du nombre d'événements retenus, au regard des seuils établis par Bartholdy et al. (2007).</p>
+  <h4>Prochaine action</h4>
+  <p>Formaliser le protocole d'estimation de l'Essai 1 et le soumettre à validation avant tout calcul.</p>
 </section>
 
 <section class="panel" id="p-estimations">
-  <h3>Estimations — étape suivante</h3>
-  <p>La littérature d'abord, les estimations ensuite. Trois essais structurent la partie empirique :</p>
+  <h3>Estimations — à venir</h3>
+  <h4>Objectif</h4>
+  <p>Mesurer l'effet causal des décisions financières, en commençant par les annonces de dividende, puis son hétérogénéité.</p>
+  <h4>Fait</h4>
+  <p>Programme défini ; aucune estimation réalisée à ce stade. La littérature d'abord, les estimations ensuite.</p>
+  <h4>Livrable</h4>
   <table>
-    <tr><th>Essai</th><th>Question</th><th>Méthode</th></tr>
-    <tr><td>Essai 1</td><td>Effet causal des annonces de dividende sur le cours à Casablanca</td><td>Double Machine Learning, contrôles de l'information simultanée</td></tr>
-    <tr><td>Essai 2</td><td>Hétérogénéité de l'effet : taille, secteur, liquidité, régime de marché</td><td>Generic ML, GATEs pré-spécifiés, forêt causale</td></tr>
-    <tr><td>Essai 3</td><td>Autres décisions financières : capital, endettement, résultats</td><td>Même cadre causal, littérature spécifique à ouvrir</td></tr>
+    <tr><th>Essai</th><th>Question</th><th>Méthode envisagée</th></tr>
+    <tr><td>Essai 1</td><td>Effet causal des annonces de dividende sur le cours</td><td>Double Machine Learning, contrôle de l'information simultanée</td></tr>
+    <tr><td>Essai 2</td><td>Hétérogénéité : taille, secteur, liquidité, régime de marché</td><td>Generic ML, GATEs pré-spécifiés, forêt causale</td></tr>
+    <tr><td>Essai 3</td><td>Autres décisions financières : capital, endettement, résultats</td><td>Même cadre causal</td></tr>
   </table>
+  <h4>Limites</h4>
+  <p>Aucun résultat n'est présenté avant validation du protocole et discussion en réunion.</p>
+  <h4>Prochaine action</h4>
+  <p>Validation du protocole d'estimation par le directeur.</p>
 </section>
 
+<!-- Section 4 — Positionnement -->
+<h2>Positionnement scientifique</h2>
+<div class="quote">
+  <p>« Aucune étude recensée à ce jour n'estime l'effet causal des annonces de dividende au moyen du machine learning causal, ni sur le marché de Casablanca ni sur un autre marché. »</p>
+  <div class="src">Triple intersection — annonces de dividende × inférence causale par apprentissage automatique × marché émergent peu liquide</div>
+</div>
+
+<!-- Section 5 — Questions soumises au directeur -->
+<h2>Questions soumises au directeur</h2>
+<ul class="questions">
+  <li>La règle des dix ans minimum s'applique-t-elle aussi à l'échantillon d'événements de l'Essai 1, ou uniquement au panel financier ?</li>
+  <li>Les entreprises ne publiant pas de comptes consolidés sont-elles définitivement exclues, ou les comptes sociaux sont-ils acceptés pour ces cas ?</li>
+  <li>Structure et longueur définitives du chapitre de revue de littérature.</li>
+  <li>Protocole d'estimation de l'Essai 1, à valider avant tout calcul.</li>
+  <li>Dimensions d'hétérogénéité à pré-spécifier pour l'Essai 2.</li>
+</ul>
+
+<!-- Section 6 — Historique daté -->
 <h2>Historique des versions</h2>
 <div class="versions">
-  <div class="ver first"><div class="when">14 décembre 2026 — version actuelle</div><h3>Revue de littérature transmise, site d'avancement en ligne<span class="pill now">Actuelle</span></h3><p>Document académique complet (13 articles, 7 blocs, 64 références) et présente page publique d'avancement.</p></div>
-  <div class="ver"><div class="when">12 décembre 2026</div><h3>Treize articles analysés, chapitre commencé<span class="pill done">Fait</span></h3><p>Derniers articles lus en texte intégral, ordre logique en sept blocs arrêté, première section du chapitre rédigée, document de synthèse construit.</p></div>
-  <div class="ver"><div class="when">7 – 9 décembre 2026</div><h3>Base de données : 27 entreprises complètes<span class="pill done">Fait</span></h3><p>Application de la règle des dix ans minimum ; 367 lignes vérifiées sur les rapports officiels ; cas documentés d'entreprises sans comptes consolidés.</p></div>
-  <div class="ver"><div class="when">23 novembre 2026</div><h3>Début du travail doctoral<span class="pill done">Fait</span></h3><p>Première année de doctorat à l'ENCG Fès / USMBA, sous la direction du Pr Abdelhamid El Bouhadi.</p></div>
-  <div class="ver"><div class="when">10 novembre 2026</div><h3>Balayage documentaire et positionnement<span class="pill done">Fait</span></h3><p>64 références classées en six thèmes ; verdict : aucune étude n'estime l'effet causal des annonces de dividende par machine learning causal.</p></div>
-  <div class="ver"><div class="when">22 octobre 2026</div><h3>Dépôt du sujet<span class="pill done">Fait</span></h3><p>« Machine learning causal et décisions financières des entreprises cotées à la Bourse de Casablanca ».</p></div>
+  <div class="ver first"><div class="when">14 décembre 2026 — version actuelle</div><h3>Revue de littérature transmise, site d'avancement</h3><p>Document académique complet transmis au directeur ; présente page mise en ligne selon le plan arrêté.</p></div>
+  <div class="ver"><div class="when">12 décembre 2026</div><h3>Treize articles analysés, chapitre commencé</h3><p>Derniers articles lus en texte intégral ; ordre en sept blocs arrêté ; section 1 du chapitre rédigée ; document de synthèse construit.</p></div>
+  <div class="ver"><div class="when">7 – 9 décembre 2026</div><h3>Base de données : 27 entreprises complètes</h3><p>Règle des dix ans appliquée ; 367 lignes vérifiées sur les rapports officiels ; cas sans comptes consolidés documentés.</p></div>
+  <div class="ver"><div class="when">23 novembre 2026</div><h3>Début du travail doctoral</h3><p>Première année de doctorat, ENCG Fès / USMBA.</p></div>
+  <div class="ver"><div class="when">10 novembre 2026</div><h3>Balayage documentaire et positionnement</h3><p>64 références classées en six thèmes ; verdict de positionnement établi.</p></div>
+  <div class="ver"><div class="when">22 octobre 2026</div><h3>Dépôt du sujet</h3><p>« Machine learning causal et décisions financières des entreprises cotées à la Bourse de Casablanca ».</p></div>
 </div>
 
-<div class="quote" style="margin-top:44px">
-  <p>« Aucune étude recensée n'estime l'effet causal des annonces de dividende au moyen du machine learning causal, ni sur le marché de Casablanca ni sur un autre marché. »</p>
-  <div class="src">Positionnement — annonces de dividende × inférence causale par ML × marché émergent peu liquide</div>
-</div>
-
-<h2>Principes de travail</h2>
+<!-- Section 7 — Principes méthodologiques -->
+<h2>Principes méthodologiques</h2>
 <table>
   <tr><th>Principe</th><th>Application</th></tr>
   <tr><td>Littérature avant estimations</td><td>Le cadre théorique et méthodologique est construit avant tout test empirique.</td></tr>
@@ -250,7 +280,8 @@ svg{max-width:100%;height:auto}
 </table>
 
 </main>
-<footer><b>Omar Arhoune</b> · Doctorant, ENCG Fès — Université Sidi Mohamed Ben Abdellah<br>Machine learning causal et décisions financières des entreprises cotées à la Bourse de Casablanca · Mise à jour : 14 décembre 2026</footer>
+<!-- Section 8 — Pied de page -->
+<footer><b>Omar Arhoune</b> · ENCG Fès — Université Sidi Mohamed Ben Abdellah<br>Machine learning causal et décisions financières des entreprises cotées à la Bourse de Casablanca · Mise à jour : 14 décembre 2026</footer>
 <script>
 document.querySelectorAll('.tab').forEach(function(btn){
   btn.addEventListener('click',function(){
