@@ -86,6 +86,44 @@ svg{max-width:100%;height:auto;display:block;margin:0 auto}
 footer{background:var(--navy);color:#cfe0ee;text-align:center;padding:34px 22px;font-family:Helvetica,Arial,sans-serif;font-size:14px;line-height:1.8}
 footer b{color:#fff}
 @media(max-width:680px){.panel{padding:6px 18px 20px}.detail{padding-left:8px}.node-btn .d{display:none}.bar-row{grid-template-columns:110px 1fr 70px}}
+
+/* ---- Version téléphone : structure et lisibilité ---- */
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0;border:1px solid var(--line);border-radius:10px}
+.tbl-wrap table{margin:0;min-width:560px}
+.cat,.node-btn{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media(max-width:680px){
+  body{font-size:15.5px}
+  header{padding:34px 18px 30px}
+  h1{font-size:24px}
+  .inst{font-size:11px;letter-spacing:.1em}
+  .meta{font-size:13.5px}
+  main{padding:22px 14px 48px}
+  .cats{grid-template-columns:1fr;gap:12px}
+  .cat{padding:18px 20px;border-radius:12px}
+  .cat h2{font-size:20px}
+  .cat p{font-size:14px}
+  .panel{padding:4px 16px 20px;border-radius:12px;margin-top:14px}
+  .panel>p.intro{padding-top:16px}
+  .node-btn{min-height:52px;padding:14px 2px;gap:10px}
+  .node-btn .t{font-size:16.5px;line-height:1.35}
+  .detail{padding:0 2px 18px 2px}
+  .sub .node-btn{padding:12px 14px;min-height:48px}
+  .sub .detail{padding:0 14px 14px;font-size:14.5px}
+  .stats{grid-template-columns:1fr 1fr;gap:10px}
+  .stat{padding:13px 8px}.stat .n{font-size:24px}
+  .formula{font-size:16.5px;padding:18px 8px;overflow-wrap:break-word}
+  .diagram{padding:12px 8px}
+  .quote{padding:22px 20px}.quote p{font-size:16.5px}
+  .versions{margin-left:4px;padding-left:22px}
+  .ver::before{left:-32px}
+  .bar-row{grid-template-columns:96px 1fr 62px;gap:8px;font-size:13.5px}
+  footer{padding:28px 16px;font-size:13px}
+}
+@media(max-width:380px){
+  .stats{grid-template-columns:1fr 1fr}
+  .stat .l{font-size:10.5px}
+  h1{font-size:21.5px}
+}
 </style>
 </head>
 <body>
@@ -421,6 +459,11 @@ footer b{color:#fff}
 </main>
 <footer><b>Omar Arhoune</b> · ENCG Fès — Université Sidi Mohamed Ben Abdellah<br>Machine learning causal et décisions financières des entreprises cotées à la Bourse de Casablanca · Mise à jour : 14 décembre 2026</footer>
 <script>
+// Tableaux : défilement horizontal propre sur téléphone
+document.querySelectorAll('table').forEach(function(t){
+  var w=document.createElement('div');w.className='tbl-wrap';
+  t.parentNode.insertBefore(w,t);w.appendChild(t);
+});
 // Grandes catégories : une seule ouverte à la fois, défilement doux vers le panneau
 document.querySelectorAll('.cat').forEach(function(btn){
   btn.addEventListener('click',function(){
